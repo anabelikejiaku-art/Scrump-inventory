@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scrump Inventory Mini</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#ff6bd6" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img id="brandLogo" alt="Scrumpdillicious Logo" />
+      <div>
+        <h1>Scrump Inventory Mini</h1>
+        <p class="subtitle">Quick stock jotter for Scrumpdillicious</p>
+      </div>
+    </div>
+    <div class="headerActions">
+      <button id="openSettings" class="ghost">⚙️ Settings</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Add / Update Daily Production</h2>
+      <form id="entryForm">
+        <label>Date of production
+          <input type="date" id="date" required />
+        </label>
+        <h3>Production (units)</h3>
+        <div class="grid">
+          <label>Zobo Plain
+            <input type="number" id="p_zobo_plain" min="0" step="1" placeholder="0" />
+          </label>
+          <label>Zobo Banana
+            <input type="number" id="p_zobo_banana" min="0" step="1" placeholder="0" />
+          </label>
+          <label>Zobo Coconut
+            <input type="number" id="p_zobo_coconut" min="0" step="1" placeholder="0" />
+          </label>
+          <label>Chapman
+            <input type="number" id="p_chapman" min="0" step="1" placeholder="0" />
+          </label>
+          <label>Cocodate
+            <input type="number" id="p_cocodate" min="0" step="1" placeholder="0" />
+          </label>
+        </div>
+
+        <h3>Sent to Store (units)</h3>
+        <div class="grid">
+          <label>Zobo Plain
+            <input type="number" id="s_zobo_plain" min="0" step="1" placeholder="0" />
+          </label>
+          <label>Zobo Banana
+            <input type="number" id="s_zobo_banana" min="0" step="1" placeholder="0" />
+          </label>
+          <label>Zobo Coconut
+            <input type="number" id="s_zobo_coconut" min="0" step="1" placeholder="0" />
+          </label>
+          <label>Chapman
+            <input type="number" id="s_chapman" min="0" step="1" placeholder="0" />
+          </label>
+          <label>Cocodate
+            <input type="number" id="s_cocodate" min="0" step="1" placeholder="0" />
+          </label>
+        </div>
+
+        <div class="buttonsRow">
+          <button type="submit" class="primary">Save Entry</button>
+          <button type="button" id="resetBtn" class="ghost">Clear Form</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Entries</h2>
+      <div class="actions">
+        <button id="exportCsv" class="secondary">Export CSV</button>
+        <button id="deleteAll" class="danger">Delete All</button>
+      </div>
+      <div class="tableWrap">
+        <table id="dataTable">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th colspan="5">Production</th>
+              <th colspan="5">Sent</th>
+              <th colspan="5">Balance</th>
+              <th>Actions</th>
+            </tr>
+            <tr class="subhead">
+              <th></th>
+              <th>Plain</th><th>Banana</th><th>Coconut</th><th>Chapman</th><th>Cocodate</th>
+              <th>Plain</th><th>Banana</th><th>Coconut</th><th>Chapman</th><th>Cocodate</th>
+              <th>Plain</th><th>Banana</th><th>Coconut</th><th>Chapman</th><th>Cocodate</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Summary</h2>
+      <div id="summary">
+        <div class="summaryGrid">
+          <div class="summaryBox">
+            <h4>Total Produced</h4>
+            <ul id="sumProduced"></ul>
+          </div>
+          <div class="summaryBox">
+            <h4>Total Sent to Store</h4>
+            <ul id="sumSent"></ul>
+          </div>
+          <div class="summaryBox">
+            <h4>Current Balance</h4>
+            <ul id="sumBalance"></ul>
+          </div>
+        </div>
+        <p class="note">Balances are (Total Produced − Total Sent) across all dates.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Saved on your device • Works offline • v1.1</small>
+  </footer>
+
+  <!-- Settings Modal -->
+  <dialog id="settingsModal">
+    <form method="dialog" id="settingsForm">
+      <h3>Settings</h3>
+      <p>Set low-stock alert thresholds (for <strong>Balance</strong>) and an optional logo URL.</p>
+
+      <label>Logo URL (optional)
+        <input type="url" id="logoUrl" placeholder="https://example.com/logo.png" />
+      </label>
+
+      <div class="grid settingsGrid">
+        <label>Low stock: Zobo Plain
+          <input type="number" id="th_zobo_plain" min="0" step="1" placeholder="e.g. 20" />
+        </label>
+        <label>Low stock: Zobo Banana
+          <input type="number" id="th_zobo_banana" min="0" step="1" placeholder="e.g. 20" />
+        </label>
+        <label>Low stock: Zobo Coconut
+          <input type="number" id="th_zobo_coconut" min="0" step="1" placeholder="e.g. 20" />
+        </label>
+        <label>Low stock: Chapman
+          <input type="number" id="th_chapman" min="0" step="1" placeholder="e.g. 20" />
+        </label>
+        <label>Low stock: Cocodate
+          <input type="number" id="th_cocodate" min="0" step="1" placeholder="e.g. 20" />
+        </label>
+      </div>
+
+      <div class="buttonsRow">
+        <button id="saveSettings" class="primary" value="save">Save</button>
+        <button id="closeSettings" class="ghost" value="cancel">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
